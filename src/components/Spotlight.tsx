@@ -59,7 +59,7 @@ export function Spotlight({ open, onClose, onAsk }: { open: boolean; onClose: ()
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-50 flex items-start justify-center bg-ink/30 px-4 pt-[12vh] backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
+        <motion.div className="fixed inset-0 z-50 flex items-start justify-center bg-ink/30 px-3 pt-[calc(var(--safe-top)+12px)] backdrop-blur-sm sm:px-4 sm:pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
           <motion.div
             role="dialog"
             aria-label="Search"
@@ -72,10 +72,10 @@ export function Spotlight({ open, onClose, onAsk }: { open: boolean; onClose: ()
           >
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Search className="h-4 w-4 text-muted" />
-              <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Search work, skills, story… or ask a question" className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted" />
-              <kbd className="rounded border border-line px-1.5 font-mono text-[10px] text-muted">esc</kbd>
+              <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Search or ask a question" enterKeyHint="search" autoCapitalize="off" autoCorrect="off" className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted" />
+              <button onClick={onClose} className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted"><span className="hidden sm:inline">esc</span><span className="sm:hidden">Cancel</span></button>
             </div>
-            <ul className="max-h-[55vh] overflow-y-auto p-2">
+            <ul className="max-h-[60dvh] overflow-y-auto overscroll-contain p-2">
               {results.map((r, i) => {
                 const header = r.group !== lastGroup ? (lastGroup = r.group) : null;
                 return (
@@ -102,7 +102,7 @@ export function Spotlight({ open, onClose, onAsk }: { open: boolean; onClose: ()
               )}
             </ul>
             <div className="flex justify-between border-t border-line px-4 py-2 font-mono text-[10px] text-muted">
-              <span>↑ ↓ navigate · ↵ open</span>
+              <span className="hidden sm:inline">↑ ↓ navigate · ↵ open</span><span className="sm:hidden">Tap to open</span>
               <span>{results.length} results</span>
             </div>
           </motion.div>

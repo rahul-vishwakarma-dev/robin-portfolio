@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { Footer, MobileDock, Nav } from '@/components/Chrome';
+import { Footer, Nav } from '@/components/Chrome';
+import { TabBar } from '@/components/TabBar';
 import { Spotlight, useSpotlight } from '@/components/Spotlight';
 import { Assistant } from '@/components/Assistant';
 import Home from '@/pages/Home';
@@ -54,7 +55,7 @@ export default function App() {
         </Suspense>
       </div>
       <Footer />
-      <MobileDock />
+      <TabBar />
       <Spotlight open={open} onClose={() => setOpen(false)} onAsk={setAsk} />
       <Assistant pending={ask} onPendingDone={() => setAsk(null)} />
     </div>
